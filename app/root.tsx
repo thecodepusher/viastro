@@ -101,6 +101,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+          name="google-site-verification"
+          content="YCVgxwoKZA1TbIKm2Z7JREqFbY5xrES_9gVrGG179FA"
+        />
         <meta name="theme-color" content="#0D1218" />
         <meta name="robots" content={robots} />
         <meta name="googlebot" content={robots} />
