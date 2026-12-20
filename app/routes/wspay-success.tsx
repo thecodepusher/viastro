@@ -2,7 +2,11 @@ import { redirect } from "react-router";
 import type { Route } from "./+types/wspay-success";
 import { prefs } from "@/lib/prefs-cookie";
 import { publicPaths } from "@/lib/paths";
-import { getBaseUrl, generateOpenGraphMeta } from "@/lib/seo";
+import {
+  getBaseUrl,
+  getPaymentOrigin,
+  generateOpenGraphMeta,
+} from "@/lib/seo";
 import { getLocale } from "@/lib/utils";
 import { sendReservationEmail, sendCustomerReservationEmail, type ReservationEmailPayload } from "@/lib/email";
 import {
@@ -184,7 +188,7 @@ async function startRentalCheckout(options: {
     isTotalPayment: true,
     lang: langCode,
   });
-  const baseUrl = getBaseUrl(options.request);
+  const baseUrl = getPaymentOrigin(options.request);
 
   const payment = buildRentalSaleForm({
     shopId: options.shopId,

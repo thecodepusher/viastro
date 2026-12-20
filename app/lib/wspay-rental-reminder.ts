@@ -4,7 +4,7 @@ import { sr } from "@/locales/sr";
 import type { BaseLocale } from "@/locales/base-locale";
 import { sendCustomerRentalDueEmail } from "@/lib/email";
 import { publicPaths } from "@/lib/paths";
-import { getBaseUrl } from "@/lib/seo";
+import { getPaymentOrigin } from "@/lib/seo";
 import {
   RENTAL_RESUME_DAYS,
   readResumeTokenFromRequest,
@@ -164,7 +164,7 @@ export async function maybeRemindRentalPayment(
     cartId: payload.cartId,
     token,
     langCode: pickLang(payload.lang, langFromPath(url.pathname)),
-    baseUrl: getBaseUrl(request),
+    baseUrl: getPaymentOrigin(request),
     reservation: payload.reservation,
   });
   return sent ? rentalMailCookie(payload.cartId) : null;

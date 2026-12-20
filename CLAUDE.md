@@ -47,6 +47,7 @@ Posle izmene koda pokreni `npm run typecheck` i `npm test`. Za izmene ruta, konf
 - Korak plaćanja se određuje iz sesije ili potpisanog tokena, nikad po iznosu: depozit i najam mogu biti isti.
 - `wspay-session.ts` čuva sesije u memoriji, pa na Vercelu mogu nestati između zahteva. Zato postoje potpisani kolačići u `wspay-resume.ts`. Ne uklanjaj taj rezervni put.
 - Iznosi su u evrima, a WSPay naplaćuje RSD preko `WSPAY_EURO_EXCHANGE_RATE`.
+- Povratne adrese i linkove za uplatu pravi preko `getPaymentOrigin()`, ne `getBaseUrl()`: kupac mora da se vrati na isti domen (npr. viastro.vercel.app), jer su kolačići rezervacije samo tamo.
 - WSPay domeni moraju ostati u `allowedActionOrigins` (`react-router.config.ts`), inače React Router odbija njihov POST povratak.
 - Test režim je uključen dok `WSPAY_TEST_MODE` nije tačno `false`. Lokalno uvek ostaje `true`.
 - Testiranje toka rezervacije šalje prave mejlove na office@viastro.rs. Pitaj pre nego što ga prođeš do kraja.

@@ -15,7 +15,11 @@ import {
 } from "@/lib/helpers";
 import { getLocale } from "@/lib/utils";
 import type { Route } from "./+types/review";
-import { getBaseUrl, generateOpenGraphMeta } from "@/lib/seo";
+import {
+  getBaseUrl,
+  getPaymentOrigin,
+  generateOpenGraphMeta,
+} from "@/lib/seo";
 import {
   createWSPayFormData,
   generateShoppingCartId,
@@ -289,7 +293,7 @@ export async function action({ request, params }: Route.ActionArgs) {
 
   const shoppingCartId = generateShoppingCartId();
 
-  const baseUrl = getBaseUrl(request);
+  const baseUrl = getPaymentOrigin(request);
 
   const reservationDataObj = {
     carId: reservationData.carId,

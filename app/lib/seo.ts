@@ -161,6 +161,20 @@ export function getBaseUrl(request?: Request): string {
   return process.env.BASE_URL || PRODUCTION_ORIGIN;
 }
 
+const PAYMENT_TEST_HOSTS = ["viastro.vercel.app"];
+
+/**
+ * Origin for WSPay return URLs and payment links. Unlike getBaseUrl, it stays on the
+ * test site, because the reservation cookies exist only on the host where checkout began.
+ */
+export function getPaymentOrigin(request: Request): string {
+  const url = new URL(request.url);
+  if (PAYMENT_TEST_HOSTS.includes(url.hostname)) {
+    return `https://${url.hostname}`;
+  }
+  return getBaseUrl(request);
+}
+
 export function getLocaleFromPath(url: string): "sr_RS" | "en_US" | "ru_RU" {
   try {
     const path = url.startsWith("http")

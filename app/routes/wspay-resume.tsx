@@ -4,7 +4,11 @@ import { Button } from "@/components/ui/button";
 import { CircleX } from "lucide-react";
 import { Link } from "react-router";
 import { getLocale } from "@/lib/utils";
-import { getBaseUrl, generateOpenGraphMeta } from "@/lib/seo";
+import {
+  getBaseUrl,
+  getPaymentOrigin,
+  generateOpenGraphMeta,
+} from "@/lib/seo";
 import { publicPaths } from "@/lib/paths";
 import { createWSPaySession } from "@/lib/wspay-session";
 import {
@@ -43,7 +47,7 @@ export async function loader({ request, params }: Route.LoaderArgs) {
     cartId: resume.cartId,
     totalPriceEur: resume.reservation.totalPrice,
     langCode,
-    baseUrl,
+    baseUrl: getPaymentOrigin(request),
     sessionId,
     firstName: resume.reservation.firstName,
     lastName: resume.reservation.lastName,
