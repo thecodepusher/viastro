@@ -16,7 +16,9 @@ import type { Route } from "./+types/vehicle";
 import { getBaseUrl, generateOpenGraphMeta } from "@/lib/seo";
 import { publicPaths } from "@/lib/paths";
 import { trackEvent } from "@/lib/analytics";
-import { readApiDayPriceTiers } from "@/lib/helpers";
+import {
+  getDayPriceTiers,
+} from "@/lib/manager-prices.server";
 
 export async function loader({ request, params }: Route.LoaderArgs) {
   const cookieHeader = request.headers.get("Cookie");
@@ -48,18 +50,19 @@ export async function loader({ request, params }: Route.LoaderArgs) {
       date_to: `${format(dropoffDate, "dd/MM/yyyy")} ${dropoffTime}`,
     }),
   ]);
-  const priceTiers = readApiDayPriceTiers();
+  // Ne čeka se: cenovnik stiže naknadno u istom odgovoru, stranica se otvara odmah.
+  const priceTiers = getDayPriceTiers();
   const allModels: ApiAllModelsResponse = await allModelsRes.json();
   const availableResponse: ApiCarsResponse = await availableRes.json();
-  const availableCarIds = availableResponse.available_models.map(
-    (car) => car.id
-  );
+  // Vozilo bez cene iz managera za ove datume ne može da se rezerviše.
+  const availableCarIds = availableResponse.available_models
+    .filter((car) => Number(car.price) > 0)
+    .map((car) => car.id);
   const transformedCars = transformApiCars(
     allModels,
     lang,
     availableResponse.days,
     availableCarIds,
-    priceTiers,
   );
 
   const selectedCarId = cookie.selectedCarId
@@ -82,6 +85,7 @@ export async function loader({ request, params }: Route.LoaderArgs) {
 
   return {
     cars: sortedCars,
+    priceTiers,
     selectedCarId,
     lang,
     langCode: params.lang ?? "sr",
@@ -145,7 +149,7 @@ export default function Vehicle({ loaderData }: Route.ComponentProps) {
             step: "vehicle",
             car_id: car?.exnternalId ?? String(carId),
             car_name: car?.customName || car?.name,
-            value: car?.price,
+            value: car?.price ?? undefined,
             currency: "EUR",
           });
           const form = new FormData();
@@ -155,6 +159,7 @@ export default function Vehicle({ loaderData }: Route.ComponentProps) {
         }}
         lang={loaderData.lang}
         langCode={loaderData.langCode}
+        priceTiers={loaderData.priceTiers}
         fromreservationPage
       />
     </div>

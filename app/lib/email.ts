@@ -802,3 +802,82 @@ export async function sendLongTermInquiryEmail(
     throw new Error(message || "Brevo API responded with an error.");
   }
 }
+
+export type MissingPricePayload = {
+  cars: Array<{ id: string; name: string }>;
+  checkedUntil: string;
+};
+
+export async function sendMissingPriceEmail(payload: MissingPricePayload) {
+  const apiKey = process.env.BREVO_API_KEY;
+
+  if (!apiKey) {
+    throw new Error("BREVO_API_KEY is not configured.");
+  }
+
+  const names = payload.cars.map((car) => car.name).join(", ");
+  const subject = `Vozilo bez cene u manageru - ${names}`;
+  const logoUrl = emailLogoUrl();
+  const rows = payload.cars
+    .map(
+      (car) =>
+        `<tr><td style="padding: 10px 12px; border-bottom: 1px solid #e5e7eb; color: #111827; font-weight: 600;">${car.name}</td><td style="padding: 10px 12px; border-bottom: 1px solid #e5e7eb; color: #6b7280;">ID ${car.id}</td></tr>`,
+    )
+    .join("");
+
+  const htmlContent = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="UTF-8">
+      <meta name="color-scheme" content="light only">
+      <meta name="supported-color-schemes" content="light">
+    </head>
+    <body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background-color: #f3f4f6;">
+      <table role="presentation" style="width: 100%; border-collapse: collapse; background-color: #f3f4f6;">
+        <tr>
+          <td style="padding: 0;">
+            <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff;">
+              <div style="background: linear-gradient(135deg, #FF9B17 0%, #E88A00 100%); padding: 30px 40px; text-align: center;">
+                <img src="${logoUrl}" alt="Viastro Logo" width="160" height="160" style="max-width: 160px; width: 160px; height: auto; margin: 0 auto; display: block; border: 0; background-color: #FF9B17;" />
+              </div>
+              <div style="padding: 32px 40px;">
+                <h1 style="margin: 0 0 16px; color: #111827; font-size: 22px;">Vozilo na sajtu nema cenu</h1>
+                <p style="margin: 0 0 20px; color: #374151; font-size: 15px; line-height: 1.6;">
+                  Manager nije vratio cenu za vozila ispod ni u jednom terminu do ${payload.checkedUntil}. Na sajtu kod njih piše "Cena na upit" i ne mogu da se rezervišu online.
+                </p>
+                <table role="presentation" style="width: 100%; border-collapse: collapse; margin-bottom: 20px; border: 1px solid #e5e7eb;">${rows}</table>
+                <p style="margin: 0; color: #374151; font-size: 15px; line-height: 1.6;">
+                  Proverite u manageru da li vozilo ima unet cenovnik i da li je zauzeto za ceo taj period. Kad se cena unese, sajt je prikazuje najkasnije za 30 minuta.
+                </p>
+              </div>
+              <div style="background-color: #f9fafb; padding: 20px 40px; text-align: center; border-top: 1px solid #e5e7eb;">
+                <p style="margin: 0; color: #6b7280; font-size: 12px;">Viastro Rent a Car - Automatski generisan email, najviše jednom dnevno po vozilu</p>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </body>
+    </html>
+  `;
+
+  const response = await fetch(BREVO_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "api-key": apiKey,
+    },
+    body: JSON.stringify({
+      sender: { email: OFFICE_EMAIL, name: "Viastro sajt" },
+      to: [{ email: OFFICE_EMAIL, name: "Viastro Office" }],
+      subject,
+      htmlContent,
+    }),
+  });
+
+  if (!response.ok) {
+    const message = await response.text();
+    throw new Error(message || "Brevo API responded with an error.");
+  }
+}

@@ -164,6 +164,7 @@ export interface BaseLocale {
   allPricesIncludeVAT: string;
   deposit: string;
   pricesByDays: string;
+  priceOnRequest: string;
   includedInReservation: string;
   additionalEquipment: string;
   vehicleDepositDiscount: string;

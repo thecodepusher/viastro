@@ -91,6 +91,7 @@ export const en: BaseLocale = {
   allPricesIncludeVAT: "All prices include VAT",
   deposit: "Deposit:",
   pricesByDays: "Prices by days:",
+  priceOnRequest: "Price on request",
   includedInReservation: "Included in reservation",
   additionalEquipment: "Additional Equipment",
   vehicleDepositDiscount: "Vehicle deposit discount",

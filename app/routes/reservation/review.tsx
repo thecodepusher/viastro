@@ -4,15 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import { PRICE_FOR_PICKUP_OFF_HOURS, type LocaleTypes } from "@/lib/data";
 import { format } from "date-fns";
 import {
-  calculateCarPrice,
   calculateInWorkingHours,
-  calculateRentalDays,
   calculateReservationPrice,
+  getReservationDataFromCookies,
+} from "@/lib/helpers";
+import {
   fetchAllCarModels,
   fetchQuotedRentalTotals,
-  getReservationDataFromCookies,
-  quotedCarPrice,
-} from "@/lib/helpers";
+  managerRentalPrice,
+} from "@/lib/manager-prices.server";
 import { getLocale } from "@/lib/utils";
 import type { Route } from "./+types/review";
 import {
@@ -96,12 +96,12 @@ export async function loader({ request, params }: Route.LoaderArgs) {
     reservationData.pickupTime,
   );
 
-  const days = calculateRentalDays(
-    reservationData.pickupDate,
-    reservationData.pickupTime,
-    reservationData.dropoffDate,
-    reservationData.dropoffTime,
-  );
+  // Naplata ide samo po ceni iz managera. Bez nje se ne prelazi na plaćanje.
+  const managerPrice = managerRentalPrice(quote, car.exnternalId);
+  if (!managerPrice) {
+    return redirect(publicPaths.reservationVehicle(params.lang ?? "sr"));
+  }
+  const days = managerPrice.days;
 
   const { price, carPrice, depositeDiscount, extras } =
     calculateReservationPrice({
@@ -110,12 +110,7 @@ export async function loader({ request, params }: Route.LoaderArgs) {
       idExtras: reservationData.extras,
       priceForOffHours,
       langCode: params.lang as LocaleTypes,
-      carPriceOverride: quotedCarPrice(
-        quote,
-        car.exnternalId,
-        days,
-        calculateCarPrice(car, days),
-      ),
+      carPrice: managerPrice.carPrice,
     });
 
   const baseUrl = getBaseUrl(request);
@@ -214,12 +209,12 @@ export async function action({ request, params }: Route.ActionArgs) {
       reservationData.pickupTime,
     );
 
-  const days = calculateRentalDays(
-    reservationData.pickupDate,
-    reservationData.pickupTime,
-    reservationData.dropoffDate,
-    reservationData.dropoffTime,
-  );
+  // Naplata ide samo po ceni iz managera, nikad po ceni iz koda.
+  const managerPrice = managerRentalPrice(quote, car.exnternalId);
+  if (!managerPrice) {
+    return redirect(publicPaths.reservationVehicle(langCode));
+  }
+  const days = managerPrice.days;
 
   const { price, carPrice, depositeDiscount, extras } =
     calculateReservationPrice({
@@ -228,12 +223,7 @@ export async function action({ request, params }: Route.ActionArgs) {
       idExtras: reservationData.extras,
       priceForOffHours,
       langCode,
-      carPriceOverride: quotedCarPrice(
-        quote,
-        car.exnternalId,
-        days,
-        calculateCarPrice(car, days),
-      ),
+      carPrice: managerPrice.carPrice,
     });
 
   const pickupDateFormatted = reservationData.pickupDate

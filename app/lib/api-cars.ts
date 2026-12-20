@@ -56,15 +56,10 @@ const carImageMap: Record<string, string> = {
 };
 
 /**
- * Mapa podataka o kolima (depositi, cene, nazivi)
+ * Podaci koje manager ne šalje: depozit, cena Full Protection osiguranja,
+ * popust na depozit uz Full Protection i naziv vozila na sajtu.
  *
- * **Ovde se definišu podaci o kolima jer manager nema sve potrebne informacije.**
- * Ova mapa se koristi da se override-uju ili dopune podaci koji dolaze iz API-ja, uključujući
- * - deposite (depozite) za svako vozilo
- * - cene full protection osiguranja
- * - popuste na depozite
- * - cene po danima (price tiers)
- * - custom nazive vozila (ako se razlikuju od onih u manager-u)
+ * Cene najma se ne upisuju ovde. Uvek dolaze iz managera, pa se menjaju samo tamo.
  */
 const carDataMap: Record<
   string,
@@ -72,7 +67,6 @@ const carDataMap: Record<
     deposite: number;
     fullProtectionPrice: number;
     depositeDiscount: number;
-    prices: DayPriceTier[];
     customName?: string;
   }
 > = {
@@ -82,13 +76,6 @@ const carDataMap: Record<
   //   fullProtectionPrice: 9.99,
   //   depositeDiscount: 100,
   //   customName: "Citroen C3 Aircross",
-  //   prices: [
-  //     { from: 1, to: 2, price: 55 },
-  //     { from: 3, to: 7, price: 50 },
-  //     { from: 8, to: 15, price: 45 },
-  //     { from: 16, to: 29, price: 40 },
-  //     { from: 30, to: null, price: 35 },
-  //   ],
   // },
   // Seat Ibiza DSG (id: "10")
   "10": {
@@ -96,13 +83,6 @@ const carDataMap: Record<
     fullProtectionPrice: 9.99,
     depositeDiscount: 100,
     customName: "SEAT Ibiza DSG",
-    prices: [
-      { from: 1, to: 2, price: 45 },
-      { from: 3, to: 7, price: 40 },
-      { from: 8, to: 15, price: 35 },
-      { from: 16, to: 29, price: 30 },
-      { from: 30, to: null, price: 25 },
-    ],
   },
   // Volkswagen Polo DSG (id: "15")
   "15": {
@@ -110,13 +90,6 @@ const carDataMap: Record<
     fullProtectionPrice: 9.99,
     depositeDiscount: 100,
     customName: "Volkswagen Polo DSG",
-    prices: [
-      { from: 1, to: 2, price: 45 },
-      { from: 3, to: 7, price: 40 },
-      { from: 8, to: 15, price: 35 },
-      { from: 16, to: 29, price: 30 },
-      { from: 30, to: null, price: 25 },
-    ],
   },
   // Renault Clio (id: "8")
   "8": {
@@ -124,13 +97,6 @@ const carDataMap: Record<
     fullProtectionPrice: 9.99,
     depositeDiscount: 150,
     customName: "Renault Clio",
-    prices: [
-      { from: 1, to: 2, price: 46 },
-      { from: 3, to: 7, price: 42 },
-      { from: 8, to: 15, price: 38 },
-      { from: 16, to: 29, price: 34 },
-      { from: 30, to: null, price: 30 },
-    ],
   },
   // Citroen C3 Aircross Blue (id: "12")
   "12": {
@@ -138,13 +104,6 @@ const carDataMap: Record<
     fullProtectionPrice: 9.99,
     depositeDiscount: 100,
     customName: "Citroen C3 Aircross Blue",
-    prices: [
-      { from: 1, to: 2, price: 55 },
-      { from: 3, to: 7, price: 50 },
-      { from: 8, to: 15, price: 45 },
-      { from: 16, to: 29, price: 40 },
-      { from: 30, to: null, price: 35 },
-    ],
   },
   // Skoda Kamiq (id: "13")
   "13": {
@@ -152,13 +111,6 @@ const carDataMap: Record<
     fullProtectionPrice: 9.99,
     depositeDiscount: 150,
     customName: "Skoda Kamiq",
-    prices: [
-      { from: 1, to: 2, price: 60 },
-      { from: 3, to: 7, price: 55 },
-      { from: 8, to: 15, price: 50 },
-      { from: 16, to: 29, price: 45 },
-      { from: 30, to: null, price: 40 },
-    ],
   },
   // Skoda Octavia (id: "14", manager: OCTAVIA SIVA)
   "14": {
@@ -166,13 +118,6 @@ const carDataMap: Record<
     fullProtectionPrice: 12.99,
     depositeDiscount: 150,
     customName: "Skoda Octavia",
-    prices: [
-      { from: 1, to: 2, price: 65 },
-      { from: 3, to: 7, price: 60 },
-      { from: 8, to: 15, price: 55 },
-      { from: 16, to: 29, price: 50 },
-      { from: 30, to: null, price: 45 },
-    ],
   },
   // Skoda Superb (id: "16", manager: SUPERB, Limuzina / Premium, dizel, automatik)
   "16": {
@@ -180,25 +125,11 @@ const carDataMap: Record<
     fullProtectionPrice: 12.99,
     depositeDiscount: 250,
     customName: "Skoda Superb",
-    prices: [
-      { from: 1, to: 2, price: 90 },
-      { from: 3, to: 7, price: 80 },
-      { from: 8, to: 15, price: 75 },
-      { from: 16, to: 29, price: 70 },
-      { from: 30, to: null, price: 65 },
-    ],
   },
   default: {
     deposite: 300,
     fullProtectionPrice: 9.99,
     depositeDiscount: 150,
-    prices: [
-      { from: 1, to: 2, price: 46 },
-      { from: 3, to: 7, price: 42 },
-      { from: 8, to: 15, price: 38 },
-      { from: 16, to: 29, price: 34 },
-      { from: 30, to: null, price: 30 },
-    ],
   },
 };
 
@@ -270,8 +201,10 @@ export type TransformedCar = {
   airConditioning: boolean;
   deposite: number;
   aditionalEquipment: any[];
+  /** Day tiers from the manager. Empty when the manager returned no prices. */
   prices: DayPriceTier[];
-  price: number;
+  /** Lowest daily price, or null when the manager returned no prices. */
+  price: number | null;
   image: string;
   carTypeText: string;
   gasText: string;
@@ -378,10 +311,12 @@ export function transformApiCars(
     const gasText = getGasText(gas, lang);
     const transmissionText = getTransmissionText(transmissionType, lang);
     const slug = `${apiCar.brand_name.toLowerCase()}_${apiCar.model_name.toLowerCase().replace(/\s+/g, "_")}`;
-    const prices = apiPriceTiers?.[apiCar.id]?.length
-      ? [...apiPriceTiers[apiCar.id]].sort((a, b) => a.from - b.from)
-      : carData.prices;
-    const minPrice = Math.min(...prices.map((tier) => tier.price));
+    const prices = [...(apiPriceTiers?.[apiCar.id] ?? [])].sort(
+      (a, b) => a.from - b.from,
+    );
+    const minPrice = prices.length
+      ? Math.min(...prices.map((tier) => tier.price))
+      : null;
     let available: boolean;
 
     if (apiCar.price !== undefined && apiCar.price !== null) {

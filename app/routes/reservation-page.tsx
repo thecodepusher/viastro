@@ -11,15 +11,14 @@ import { type ApiAllModelsResponse, transformApiCars } from "@/lib/api-cars";
 import { locations, type LocaleTypes } from "@/lib/data";
 import { CheckIcon, ChevronRight } from "lucide-react";
 import {
-  calculateCarPrice,
   calculateInWorkingHours,
-  calculateRentalDays,
   calculateReservationPrice,
-  fetchQuotedRentalTotals,
-  readApiDayPriceTiers,
   getReservationDataFromCookies,
-  quotedCarPrice,
 } from "@/lib/helpers";
+import {
+  fetchQuotedRentalTotals,
+  managerRentalPrice,
+} from "@/lib/manager-prices.server";
 import { CarSummary } from "@/components/Reservation/CarSummary";
 
 export async function loader({ request, params }: Route.LoaderArgs) {
@@ -51,20 +50,18 @@ export async function loader({ request, params }: Route.LoaderArgs) {
           : Promise.resolve(null),
       ]);
       const apiResponse: ApiAllModelsResponse = await res.json();
-      const priceTiers = readApiDayPriceTiers();
-      const transformedCars = transformApiCars(
-        apiResponse,
-        lang,
-        undefined,
-        undefined,
-        priceTiers,
-      );
+      const transformedCars = transformApiCars(apiResponse, lang);
       const car = transformedCars.find(
         (x) => x.exnternalId === reservationData.carId
       );
 
+      const managerPrice = car
+        ? managerRentalPrice(quote, car.exnternalId)
+        : null;
+
       if (
         car &&
+        managerPrice &&
         reservationData.pickupDate &&
         reservationData.dropoffDate &&
         reservationData.pickupTime &&
@@ -77,12 +74,7 @@ export async function loader({ request, params }: Route.LoaderArgs) {
           reservationData.pickupTime
         );
 
-        const days = calculateRentalDays(
-          reservationData.pickupDate,
-          reservationData.pickupTime,
-          reservationData.dropoffDate,
-          reservationData.dropoffTime
-        );
+        const days = managerPrice.days;
 
         const { price } = calculateReservationPrice({
           car,
@@ -90,12 +82,7 @@ export async function loader({ request, params }: Route.LoaderArgs) {
           idExtras: reservationData.extras || null,
           priceForOffHours,
           langCode: (params.lang as LocaleTypes) || "sr",
-          carPriceOverride: quotedCarPrice(
-            quote,
-            car.exnternalId,
-            days,
-            calculateCarPrice(car, days),
-          ),
+          carPrice: managerPrice.carPrice,
         });
 
         const pickupLocation = locations.find(

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { Suspense, useState } from "react";
+import { Await } from "react-router";
 import { Button } from "./ui/button";
 import type { BaseLocale } from "@/locales/base-locale";
 import { Info, CheckCircle2, Loader2 } from "lucide-react";
@@ -11,7 +12,9 @@ import {
 } from "@/lib/api-cars";
 import { cn } from "@/lib/utils";
 
-export default function Cars(props: {
+type PriceTiers = Record<string, DayPriceTier[]>;
+
+type CarsProps = {
   lang: BaseLocale;
   langCode: string;
   onSelect: (arg0: number) => void;
@@ -20,8 +23,46 @@ export default function Cars(props: {
   fromreservationPage?: boolean;
   isLoading?: boolean;
   loadingCarId?: number | null;
-  priceTiers?: Record<string, DayPriceTier[]>;
-}) {
+  /** Day tiers from the manager. A promise streams in after the page is shown. */
+  priceTiers?: PriceTiers | Promise<PriceTiers>;
+};
+
+/** Applies manager tiers to cars that were transformed without them. */
+function withTiers(cars: TransformedCar[], tiers: PriceTiers): TransformedCar[] {
+  return cars.map((car) => {
+    const prices = [...(tiers[car.exnternalId] ?? [])].sort(
+      (a, b) => a.from - b.from,
+    );
+    const price = prices.length
+      ? Math.min(...prices.map((tier) => tier.price))
+      : null;
+    return { ...car, prices, price };
+  });
+}
+
+export default function Cars(props: CarsProps) {
+  const { priceTiers } = props;
+  if (priceTiers instanceof Promise) {
+    return (
+      <Suspense
+        fallback={<CarsGrid {...props} priceTiers={undefined} pricesLoading />}>
+        <Await
+          resolve={priceTiers}
+          errorElement={<CarsGrid {...props} priceTiers={{}} />}>
+          {(tiers: PriceTiers) => <CarsGrid {...props} priceTiers={tiers} />}
+        </Await>
+      </Suspense>
+    );
+  }
+  return <CarsGrid {...props} priceTiers={priceTiers} />;
+}
+
+function CarsGrid(
+  props: Omit<CarsProps, "priceTiers"> & {
+    priceTiers?: PriceTiers;
+    pricesLoading?: boolean;
+  },
+) {
   const [pendingCarId, setPendingCarId] = useState<number | null>(null);
   const activeLoadingCarId = props.loadingCarId ?? pendingCarId;
   const isBusy = props.isLoading || activeLoadingCarId !== null;
@@ -40,7 +81,9 @@ export default function Cars(props: {
         undefined,
         props.priceTiers,
       )
-    : (props.cars as TransformedCar[]) || [];
+    : props.priceTiers
+      ? withTiers((props.cars as TransformedCar[]) || [], props.priceTiers)
+      : (props.cars as TransformedCar[]) || [];
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-14 lg:px-8">
@@ -106,17 +149,30 @@ export default function Cars(props: {
                 </h3>
 
                 <div className="mt-4 flex items-center justify-center gap-2.5">
-                  <div className="inline-flex items-baseline gap-1 rounded-full border border-white/10 bg-white/5 px-4 py-2">
-                    <span className="text-sm font-medium text-white/60">
-                      {props.lang.from}
-                    </span>
-                    <span className="font-display text-3xl font-bold text-p">
-                      {car.price}
-                    </span>
-                    <span className="text-sm font-medium text-white/60">
-                      €/{props.lang.day}
-                    </span>
-                  </div>
+                  {props.pricesLoading ? (
+                    <div
+                      className="inline-flex h-12 w-32 animate-pulse rounded-full border border-white/10 bg-white/5"
+                      aria-busy="true"
+                    />
+                  ) : car.price != null ? (
+                    <div className="inline-flex items-baseline gap-1 rounded-full border border-white/10 bg-white/5 px-4 py-2">
+                      <span className="text-sm font-medium text-white/60">
+                        {props.lang.from}
+                      </span>
+                      <span className="font-display text-3xl font-bold text-p">
+                        {car.price}
+                      </span>
+                      <span className="text-sm font-medium text-white/60">
+                        €/{props.lang.day}
+                      </span>
+                    </div>
+                  ) : (
+                    <div className="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-4 py-3">
+                      <span className="font-display text-lg font-bold text-p">
+                        {props.lang.priceOnRequest}
+                      </span>
+                    </div>
+                  )}
                   <Popover>
                     <PopoverTrigger asChild>
                       <button
@@ -133,6 +189,7 @@ export default function Cars(props: {
                         <p className="text-sm text-muted-foreground">
                           {props.lang.deposit} {car.deposite}€
                         </p>
+                        {car.prices.length > 0 && (
                         <div className="border-t border-border pt-3">
                           <p className="mb-2 text-sm font-semibold text-foreground">
                             {props.lang.pricesByDays}
@@ -170,6 +227,7 @@ export default function Cars(props: {
                             )}
                           </div>
                         </div>
+                        )}
                       </div>
                     </PopoverContent>
                   </Popover>

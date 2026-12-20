@@ -93,6 +93,7 @@ export const ru: BaseLocale = {
   allPricesIncludeVAT: "Все цены включают НДС",
   deposit: "Залог:",
   pricesByDays: "Цены по дням:",
+  priceOnRequest: "Цена по запросу",
   includedInReservation: "Включено в бронирование",
   additionalEquipment: "Дополнительное оборудование",
   vehicleDepositDiscount: "Скидка на депозит за автомобиль",

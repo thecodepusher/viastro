@@ -91,6 +91,7 @@ export const sr: BaseLocale = {
   allPricesIncludeVAT: "Sve cene su sa PDV-om",
   deposit: "Depozit:",
   pricesByDays: "Cene po danima:",
+  priceOnRequest: "Cena na upit",
   includedInReservation: "Uključeno u rezervaciju",
   additionalEquipment: "Dodatna oprema",
   vehicleDepositDiscount: "Popust na depozit za vozilo",

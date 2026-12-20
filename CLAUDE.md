@@ -25,8 +25,9 @@ Posle izmene koda pokreni `npm run typecheck` i `npm test`. Za izmene ruta, konf
 ## Gde je šta
 
 - `app/routes.ts` - sve rute. `app/lib/paths.ts` - jedini izvor za URL putanje (`publicPaths`, `pathSegments`).
-- `app/lib/api-cars.ts` - koja vozila su u ponudi (`ALLOWED_CAR_IDS`), depoziti, rezervne cene, slike i nazivi.
-- `app/lib/helpers.ts` - obračun dana i cena, pozivi ka rentacar-manager API-ju.
+- `app/lib/api-cars.ts` - koja vozila su u ponudi (`ALLOWED_CAR_IDS`), depoziti, Full Protection, slike i nazivi.
+- `app/lib/manager-prices.server.ts` - cene najma iz managera: cenovnik po danima, cena za tačne datume, mejl kad vozilo nema cenu.
+- `app/lib/helpers.ts` - obračun dana, radnog vremena i ukupne cene. Koristi ga i browser, pa ovde ne ide serverski kod.
 - `app/constants/promo-codes.ts` - promo kodovi. Novi kod je samo novi string u `ALLOWED_PROMO_CODES`.
 - `app/lib/wspay*.ts`, `app/routes/wspay-*.tsx` - plaćanje.
 - `app/lib/email.ts` - mejlovi preko Brevo API-ja.
@@ -54,8 +55,13 @@ Posle izmene koda pokreni `npm run typecheck` i `npm test`. Za izmene ruta, konf
 - Izmena obračuna ili plaćanja ide uz test u `tests/`.
 
 ### Cene i vozila
-- Cene po danima dolaze iz manager API-ja (keš 30 min). Vrednosti u `carDataMap` su rezerva i treba da se slažu sa cenovnikom.
-- Novo vozilo: ID u `ALLOWED_CAR_IDS` (redosled je redosled na sajtu) i u komentar iznad njega, unos u `carDataMap`, slika u `public/` i `carImageMap`.
+- Manager je jedini izvor cena najma. U kodu nema cena najma ni rezervnih cena. Promena cene u manageru ne traži izmenu sajta.
+- Naplata ide po upitu `get_available_models` za tačne datume. Ako manager ne vrati cenu, nema naplate: korak se vraća na izbor vozila.
+- Cenovnik na karticama se slaže iz više upita (manager nema poziv za cenovnik) i čuva u kešu 30 min. Prvo slaganje traje 10-16 s, jer manager propušta oko 2 upita u sekundi. Zato stranice ne čekaju cenovnik: on stiže naknadno u istom odgovoru (`data()`, ne `Response.json`), a `streamTimeout` u `app/entry.server.tsx` je 20 s.
+- Vozilo bez cene u manageru ni u jednom terminu do godinu dana unapred: kartica piše "Cena na upit", a office@viastro.rs dobija mejl, najviše jednom dnevno po vozilu.
+- Manager računa novi dan tek posle 60 minuta prekoračenja (`calculateRentalDays`).
+- Depozit, Full Protection i popust na depozit manager ne šalje, pa su u `carDataMap`.
+- Novo vozilo: ID u `ALLOWED_CAR_IDS` (redosled je redosled na sajtu) i u komentar iznad njega, unos u `carDataMap` (depozit, Full Protection, naziv), slika u `public/` i `carImageMap`. Cenu unosi klijent u manageru.
 - Manager API zovi samo preko `managerRequest()` iz `app/lib/manager-api.ts`, nikad direktno sa `fetch`. API traži zaglavlje `API_KEY` velikim slovima, a `fetch` na Node 26 (HTTP/2) ga šalje malim.
 
 ### Članci (vesti)

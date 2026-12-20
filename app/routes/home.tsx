@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { redirect, useFetcher, useNavigate } from "react-router";
+import { data, redirect, useFetcher, useNavigate } from "react-router";
 import { prefs } from "@/lib/prefs-cookie";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { setHours } from "date-fns";
@@ -7,7 +7,12 @@ import { locations } from "@/lib/data";
 import { getLocale } from "@/lib/utils";
 import { managerRequest } from "@/lib/manager-api";
 import { type ApiAllModelsResponse } from "@/lib/api-cars";
-import { meetsMinimumRental, readApiDayPriceTiers } from "@/lib/helpers";
+import {
+  meetsMinimumRental,
+} from "@/lib/helpers";
+import {
+  getDayPriceTiers,
+} from "@/lib/manager-prices.server";
 import Cta from "@/components/Cta";
 import FandQ from "@/components/FandQ";
 import TrustedBy from "@/components/TrustedBy";
@@ -128,10 +133,11 @@ export async function loader({ request, context, params }: Route.LoaderArgs) {
   const res = await managerRequest({ action: "get_all_models" });
 
   const apiResponse: ApiAllModelsResponse = await res.json();
-  const priceTiers = readApiDayPriceTiers();
+  // Ne čeka se: cenovnik stiže naknadno u istom odgovoru, stranica se otvara odmah.
+  const priceTiers = getDayPriceTiers();
   const baseUrl = getBaseUrl(request);
 
-  const data = {
+  const pageData = {
     langCode: params.lang ?? "sr",
     lang,
     locations,
@@ -149,13 +155,12 @@ export async function loader({ request, context, params }: Route.LoaderArgs) {
     },
   };
 
-  const response = Response.json(data, {
+  // data() umesto Response.json: cenovnik je obećanje i stiže naknadno u istom odgovoru.
+  return data(pageData, {
     headers: {
       "Set-Cookie": await prefs.serialize(cookie),
     },
   });
-
-  return response as unknown as typeof data;
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {

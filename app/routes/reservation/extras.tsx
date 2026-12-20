@@ -7,13 +7,12 @@ import { managerRequest } from "@/lib/manager-api";
 import { getAditionalEquipment, type LocaleTypes, locations } from "@/lib/data";
 import { transformApiCars, type ApiAllModelsResponse } from "@/lib/api-cars";
 import {
-  calculateCarPrice,
   calculateInWorkingHours,
-  calculateRentalDays,
-  fetchQuotedRentalTotals,
-  readApiDayPriceTiers,
-  quotedCarPrice,
 } from "@/lib/helpers";
+import {
+  fetchQuotedRentalTotals,
+  managerRentalPrice,
+} from "@/lib/manager-prices.server";
 import type { Route } from "./+types/extras";
 import { getBaseUrl, generateOpenGraphMeta } from "@/lib/seo";
 import { publicPaths } from "@/lib/paths";
@@ -48,15 +47,7 @@ export async function loader({ request, params }: Route.LoaderArgs) {
       : Promise.resolve(null),
   ]);
   const apiResponse: ApiAllModelsResponse = await res.json();
-  const priceTiers = readApiDayPriceTiers();
-
-  const transformedCars = transformApiCars(
-    apiResponse,
-    lang,
-    undefined,
-    undefined,
-    priceTiers,
-  );
+  const transformedCars = transformApiCars(apiResponse, lang);
 
   const car = transformedCars.find((x) => x.exnternalId === cookie.carId);
 
@@ -76,21 +67,12 @@ export async function loader({ request, params }: Route.LoaderArgs) {
     ...getAditionalEquipment(params.lang as LocaleTypes),
   ];
 
-  let baseCarPrice = 0;
-  if (pickupDate && dropoffDate && pickupTime && dropoffTime) {
-    const days = calculateRentalDays(
-      pickupDate,
-      pickupTime,
-      dropoffDate,
-      dropoffTime,
-    );
-    baseCarPrice = quotedCarPrice(
-      quote,
-      car.exnternalId,
-      days,
-      calculateCarPrice(car, days),
-    );
+  // Bez cene iz managera za ove datume vozilo ne može da se rezerviše.
+  const managerPrice = managerRentalPrice(quote, car.exnternalId);
+  if (!managerPrice) {
+    return redirect(publicPaths.reservationVehicle(params.lang ?? "sr"));
   }
+  const baseCarPrice = managerPrice.carPrice;
 
   const baseUrl = getBaseUrl(request);
   const pickupLocation = locations.find((x) => x.id === +cookie.pickUpLocation);
