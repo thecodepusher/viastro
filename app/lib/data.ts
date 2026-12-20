@@ -29,6 +29,91 @@ export type LocaleTypes = "en" | "ru" | "sr";
 
 export const postsSr = [
   {
+    id: 7,
+    title:
+      "Novogodišnja tura iz Beograda: Sarajevo - Konjic - Mostar Škodom Octavia",
+    href: "/vesti/novogodisnja-tura-sarajevo-konjic-mostar",
+    slug: "novogodisnja-tura-sarajevo-konjic-mostar",
+    description:
+      "Obiđite Sarajevo, Konjic, Mostar i Blagaj za 2 ili 3 dana, sa svojim društvom i bez žurbe. Plan puta iz Beograda za Novu godinu i Božić, troškovi po osobi i saveti za granicu, uz Škodu Octavia iz Viastro ponude.",
+    keywords:
+      "novogodišnja putovanja iz Beograda, ture iz Beograda, izlet u Sarajevo i Mostar, Sarajevo i Mostar za 2 dana, Nova godina 2027, Beograd Sarajevo automobilom, Beograd Mostar automobilom, Škoda Octavia rent a car Beograd",
+    content: `
+      <h2>Sarajevo, Konjic i Mostar za praznike, po vašem rasporedu</h2>
+      <p>Posle novogodišnje noći mnogi iz Beograda kreću na kratke organizovane ture. Sarajevo i Mostar su među najlepšim izborima: dovoljno blizu za produženi vikend, a dovoljno drugačiji da se osećate kao na pravom putovanju. Organizovana tura ima svoj sat polaska, svoju listu stajanja i mesto u kombiju sa ljudima koje ne poznajete.</p>
+      <p>Istu rutu možete da prođete i sami. Okupite društvo ili porodicu, uzmete <strong><a href="/sr/vozila#vozilo-14">Škodu Octavia</a></strong> i stajete gde vi želite: na još jednu kafu na Baščaršiji, na vidikovac iznad Neretve ili na ručak koji nije ograničen na 40 minuta. U nastavku je gotov plan, sa kilometrima, troškovima i stvarima koje treba srediti pre granice.</p>
+
+      <h3>Ruta ukratko</h3>
+      <ul>
+        <li><strong>Beograd - Sarajevo:</strong> oko 300 km, 5 do 6 sati sa pauzom i granicom, zavisno od prelaza i gužve.</li>
+        <li><strong>Sarajevo - Konjic - Mostar:</strong> oko 130 km, nešto više od 2 sata čiste vožnje kroz dolinu Neretve.</li>
+        <li><strong>Mostar - Blagaj:</strong> dvadesetak minuta vožnje.</li>
+        <li><strong>Povratak u Beograd:</strong> najduža deonica, za koju treba odvojiti 7 do 8 sati.</li>
+      </ul>
+
+      <h3>Dan 1: Sarajevo</h3>
+      <p>Krenite oko 7 ujutru i u Sarajevu ste za ručak. Ostavite auto na parkingu i nastavite peške, jer je stari grad najlepši tako. Baščaršija, Sebilj, Gazi Husrev-begova džamija i Latinska ćuprija su na nekoliko minuta jedno od drugog. Probajte ćevape u somunu, a zatim domaću kafu iz džezve.</p>
+      <p>Pred zalazak sunca popnite se do Žute tabije. Odatle se vidi ceo grad u kotlini, a zimi se prva svetla pale već oko pola pet.</p>
+
+      <h3>Dan 2: Konjic, Neretva i Mostar</h3>
+      <p>Put od Sarajeva ka jugu je razlog da se ide automobilom, a ne autobusom. Prvo stajanje je Konjic, sa kamenim mostom iz osmanskog doba preko Neretve. Zatim ide Jablaničko jezero, pa kanjon kroz koji put prati reku skoro do Mostara. Jablanica je poznata po jagnjetini sa ražnja, pa je prirodno mesto za ručak.</p>
+      <p>U Mostaru prošetajte Kujundžilukom i pređite Stari most, obnovljen 2004. godine i upisan na UNESCO listu. Najbolja fotografija mosta je sa obale, ispod njega. U januaru nema letnje gužve i grad je mnogo prijatniji za šetnju.</p>
+
+      <h3>Blagaj i povratak: 2 ili 3 dana?</h3>
+      <p>Blagaj je kratko skretanje od Mostara: derviška tekija stoji tik uz stenu, na izvoru reke Bune. Ako imate samo dva dana, krenite iz Sarajeva rano, obiđite Mostar do ranog popodneva i računajte na dolazak u Beograd kasno uveče.</p>
+      <p><strong>Naš savet su tri dana.</strong> Prespavajte u Mostaru, Blagaj obiđite ujutru i vratite se bez žurbe, većim delom po danu. Još bolje ako se za volanom smenjuju dva vozača, oba upisana u ugovor o najmu.</p>
+
+      <h3>Zašto baš Škoda Octavia</h3>
+      <p>Za ovakav put treba vam auto koji je udoban na otvorenom putu, lako se parkira u gradu i ima mesta za stvari cele ekipe. Octavia je tu najbolji odnos prostora i cene u našoj ponudi.</p>
+      <ul>
+        <li><strong>Prtljažnik od 600 litara:</strong> koferi, zimske jakne i suveniri za četvoro staju bez slaganja po krilu.</li>
+        <li><strong>Automatski menjač:</strong> velika razlika u koloni na granici i na usponima oko Sarajeva.</li>
+        <li><strong>Pravi prostor pozadi:</strong> pet sedišta, a četvoro odraslih putuje zaista udobno.</li>
+        <li><strong>Neograničeni kilometri:</strong> skrenite do vidikovca ili Počitelja bez računanja.</li>
+      </ul>
+
+      <h3>Koliko košta po osobi</h3>
+      <p>Po cenovniku u trenutku objave, Octavia je 65 € dnevno za najam od 1 do 2 dana i 60 € dnevno za 3 do 7 dana. Dozvola za prelazak granice je 48 € po najmu.</p>
+      <ul>
+        <li><strong>2 dana:</strong> 130 € + 48 € = 178 €, odnosno 44,50 € po osobi kada vas je četvoro.</li>
+        <li><strong>3 dana:</strong> 180 € + 48 € = 228 €, odnosno 57 € po osobi kada vas je četvoro.</li>
+      </ul>
+      <p>Na to dodajte gorivo, putarine, smeštaj i hranu. Za vozilo se na kartici rezerviše i depozit, koji se oslobađa po završetku najma. Tačnu cenu za vaše datume vidite odmah u <a href="/sr/rezervacija">online rezervaciji</a>.</p>
+
+      <h3>Pre polaska: granica i zimski uslovi</h3>
+      <ol>
+        <li><strong>Dozvola za izlazak iz Srbije:</strong> za vožnju do Sarajeva i Mostara potrebna je naša pisana saglasnost. Dodajte dozvolu za prelazak granice među dodacima pri rezervaciji.</li>
+        <li><strong>Dokumenta:</strong> proverite rok važenja lične karte ili pasoša, a strani državljani i vizni režim za ovu rutu. Ponesite vozačku dozvolu i papire vozila.</li>
+        <li><strong>Zimska oprema:</strong> pri preuzimanju proverite sa nama gume i lance. Pre polaska pogledajte stanje na putevima i vremensku prognozu, naročito za prevoje.</li>
+        <li><strong>Novac:</strong> valuta je konvertibilna marka. Kartice uglavnom prolaze, ali gotovina je korisna za parking i male radnje.</li>
+        <li><strong>Preuzimanje vozila:</strong> za rani polazak uzmite auto dan ranije. Poslovnica radi od ponedeljka do subote, 8 do 17 časova, a termin u dane praznika dogovorite unapred.</li>
+      </ol>
+
+      <h3>Imate samo dan ili vikend? Još dve ideje</h3>
+      <ul>
+        <li><strong>Mokra Gora i Šargan:</strong> zimska razglednica bez prelaska granice. Pročitajte <a href="/sr/vesti/mokra-gora-i-sarganska-osmica-putovanje-kroz-vreme-i-prirodu">naš vodič za Mokru Goru</a>.</li>
+        <li><strong>Sneg i skijanje:</strong> Kopaonik, Zlatibor i Stara planina su u <a href="/sr/vesti/novogodisnji-i-bozicni-odmor-na-planinama-srbije">vodiču za praznike na planinama Srbije</a>.</li>
+      </ul>
+
+      <h3>Česta pitanja</h3>
+      <p><strong>Da li iznajmljenim autom smem do Sarajeva i Mostara?</strong> Da, uz dozvolu za prelazak granice koju izdajemo pre polaska.</p>
+      <p><strong>Da li su dva dana dovoljna za Sarajevo i Mostar?</strong> Jesu za glavne znamenitosti, ali je drugi dan dug. Ako možete, uzmite tri.</p>
+      <p><strong>Kada da rezervišem za Novu godinu i Božić?</strong> Čim znate datume. Praznični termini se prvi popune.</p>
+
+      <p><strong>Društvo je tu, ruta je spremna.</strong> <a href="/sr/rezervacija">Rezervišite Škodu Octavia</a> za svoje datume ili pogledajte <a href="/sr/vozila">sva Viastro vozila</a>. Za pitanja o granici i preuzimanju <a href="/sr/kontakt">javite nam se</a>.</p>
+    `,
+    imageUrl: "/novogodisnja-tura-sarajevo-mostar-skoda-octavia.webp",
+    date: "20. decembar 2026.",
+    datetime: "2026-12-20",
+    tags: [
+      "Ture iz Beograda",
+      "Nova godina 2027",
+      "Sarajevo i Mostar",
+      "Škoda Octavia",
+      "Rent a car Beograd",
+    ],
+  },
+  {
     id: 6,
     title:
       "Dugoročni najam Škoda Superb 2026 - poslovni najam i dugoročni zakup vozila",
@@ -381,6 +466,91 @@ export const postsSr = [
 
 export const postsEn = [
   {
+    id: 7,
+    title:
+      "New Year Road Trip from Belgrade: Sarajevo - Konjic - Mostar by Skoda Octavia",
+    href: "/vesti/novogodisnja-tura-sarajevo-konjic-mostar",
+    slug: "novogodisnja-tura-sarajevo-konjic-mostar",
+    description:
+      "See Sarajevo, Konjic, Mostar, and Blagaj in 2 or 3 days, with your own group and without the rush. A New Year and Christmas route from Belgrade with costs per person and border tips, driving a Skoda Octavia from Viastro.",
+    keywords:
+      "New Year trips from Belgrade, tours from Belgrade, Sarajevo Mostar road trip, Sarajevo and Mostar in 2 days, New Year 2027, Belgrade to Sarajevo by car, Belgrade to Mostar by car, Skoda Octavia rental Belgrade",
+    content: `
+      <h2>Sarajevo, Konjic, and Mostar for the holidays, on your own schedule</h2>
+      <p>Once New Year's Eve is over, many people in Belgrade join short organized tours. Sarajevo and Mostar are among the best choices: close enough for a long weekend, different enough to feel like a real journey. An organized tour comes with a fixed departure time, a fixed list of stops, and a van seat next to people you have never met.</p>
+      <p>You can drive the same route yourself. Gather friends or family, pick up a <strong><a href="/en/vozila#vozilo-14">Skoda Octavia</a></strong>, and stop where you like: another coffee in Baščaršija, a viewpoint above the Neretva, or a lunch that is not limited to 40 minutes. Below is a ready-made plan with distances, costs, and what to arrange before the border.</p>
+
+      <h3>The route at a glance</h3>
+      <ul>
+        <li><strong>Belgrade - Sarajevo:</strong> around 300 km, 5 to 6 hours with a break and the border, depending on the crossing and traffic.</li>
+        <li><strong>Sarajevo - Konjic - Mostar:</strong> around 130 km, a little over 2 hours of driving through the Neretva valley.</li>
+        <li><strong>Mostar - Blagaj:</strong> about twenty minutes by car.</li>
+        <li><strong>Back to Belgrade:</strong> the longest leg, so allow 7 to 8 hours.</li>
+      </ul>
+
+      <h3>Day 1: Sarajevo</h3>
+      <p>Leave around 7 am and you are in Sarajevo for lunch. Park the car and continue on foot, because that is the best way to see the old town. Baščaršija, the Sebilj fountain, the Gazi Husrev-beg Mosque, and the Latin Bridge are minutes apart. Try ćevapi in fresh somun bread, then traditional coffee served in a džezva.</p>
+      <p>Before sunset, walk up to the Yellow Fortress. The whole city lies in the valley below, and in winter the first lights come on at around half past four.</p>
+
+      <h3>Day 2: Konjic, the Neretva, and Mostar</h3>
+      <p>The road south from Sarajevo is the reason to go by car rather than by bus. The first stop is Konjic, with its Ottoman-era stone bridge over the Neretva. Next comes Lake Jablanica, then a canyon where the road follows the river almost all the way to Mostar. Jablanica is known for spit-roasted lamb, which makes it a natural lunch stop.</p>
+      <p>In Mostar, stroll through the Kujundžiluk bazaar and cross the Old Bridge, rebuilt in 2004 and listed by UNESCO. The best photo of the bridge is from the riverbank below it. January has none of the summer crowds, so the town is far more pleasant to walk around.</p>
+
+      <h3>Blagaj and the drive home: 2 or 3 days?</h3>
+      <p>Blagaj is a short detour from Mostar: a dervish house set right against the cliff, at the spring of the Buna river. If you only have two days, leave Sarajevo early, see Mostar by early afternoon, and expect to reach Belgrade late in the evening.</p>
+      <p><strong>We recommend three days.</strong> Stay the night in Mostar, visit Blagaj in the morning, and drive back without rushing, mostly in daylight. Better still, share the driving between two people, both named in the rental agreement.</p>
+
+      <h3>Why the Skoda Octavia</h3>
+      <p>A trip like this calls for a car that is comfortable on the open road, easy to park in town, and roomy enough for everyone's bags. In our fleet, the Octavia offers the best balance of space and price for it.</p>
+      <ul>
+        <li><strong>A 600-litre boot:</strong> suitcases, winter coats, and souvenirs for four fit without anything on your lap.</li>
+        <li><strong>Automatic gearbox:</strong> a real difference in a border queue and on the hills around Sarajevo.</li>
+        <li><strong>Proper rear space:</strong> five seats, and four adults travel in genuine comfort.</li>
+        <li><strong>Unlimited mileage:</strong> take the detour to a viewpoint or to Počitelj without counting kilometers.</li>
+      </ul>
+
+      <h3>What it costs per person</h3>
+      <p>At the prices valid on the day of publishing, the Octavia is €65 per day for 1 to 2 days and €60 per day for 3 to 7 days. The cross-border permission is €48 per rental.</p>
+      <ul>
+        <li><strong>2 days:</strong> €130 + €48 = €178, or €44.50 per person for a group of four.</li>
+        <li><strong>3 days:</strong> €180 + €48 = €228, or €57 per person for a group of four.</li>
+      </ul>
+      <p>Add fuel, tolls, accommodation, and food. A deposit for the car is also held on your card and released after the rental ends. You can see the exact price for your dates right away in the <a href="/en/rezervacija">online booking</a>.</p>
+
+      <h3>Before you go: the border and winter conditions</h3>
+      <ol>
+        <li><strong>Permission to leave Serbia:</strong> driving to Sarajevo and Mostar requires our written consent. Add the Cross Border Permission to your extras when you book.</li>
+        <li><strong>Documents:</strong> check that your passport or ID card is valid and whether you need a visa for this route. Bring your driving licence and the car's papers.</li>
+        <li><strong>Winter equipment:</strong> check the tyres and snow chains with us at pickup. Look at road conditions and the forecast before you leave, especially for the mountain passes.</li>
+        <li><strong>Money:</strong> the currency is the convertible mark. Cards are widely accepted, but cash helps for parking and small shops.</li>
+        <li><strong>Picking up the car:</strong> for an early start, collect it the day before. Our office is open Monday to Saturday, 8 am to 5 pm; please arrange holiday pickups in advance.</li>
+      </ol>
+
+      <h3>Only have a day or a weekend? Two more ideas</h3>
+      <ul>
+        <li><strong>Mokra Gora and Šargan:</strong> a winter postcard without crossing a border. Read <a href="/en/vesti/mokra-gora-i-sarganska-osmica-putovanje-kroz-vreme-i-prirodu">our Mokra Gora guide</a>.</li>
+        <li><strong>Snow and skiing:</strong> Kopaonik, Zlatibor, and Stara Planina are in our <a href="/en/vesti/novogodisnji-i-bozicni-odmor-na-planinama-srbije">guide to holidays in Serbia's mountains</a>.</li>
+      </ul>
+
+      <h3>Frequently asked questions</h3>
+      <p><strong>Can I take a rental car to Sarajevo and Mostar?</strong> Yes, with the Cross Border Permission we issue before you leave.</p>
+      <p><strong>Are two days enough for Sarajevo and Mostar?</strong> Yes for the main sights, but the second day is long. Take three if you can.</p>
+      <p><strong>When should I book for New Year and Christmas?</strong> As soon as you know your dates. Holiday slots fill up first.</p>
+
+      <p><strong>Your group is ready and so is the route.</strong> <a href="/en/rezervacija">Book the Skoda Octavia</a> for your dates or browse <a href="/en/vozila">all Viastro vehicles</a>. For questions about the border or pickup, <a href="/en/kontakt">get in touch</a>.</p>
+    `,
+    imageUrl: "/novogodisnja-tura-sarajevo-mostar-skoda-octavia.webp",
+    date: "December 20, 2026",
+    datetime: "2026-12-20",
+    tags: [
+      "Tours from Belgrade",
+      "New Year 2027",
+      "Sarajevo and Mostar",
+      "Skoda Octavia",
+      "Rent a car Belgrade",
+    ],
+  },
+  {
     id: 6,
     title:
       "Long-Term Rental of the Skoda Superb 2026 - Business Car Hire",
@@ -716,6 +886,91 @@ export const postsEn = [
 ];
 
 export const postsRu = [
+  {
+    id: 7,
+    title:
+      "Новогодний тур из Белграда: Сараево - Коньиц - Мостар на Skoda Octavia",
+    href: "/vesti/novogodisnja-tura-sarajevo-konjic-mostar",
+    slug: "novogodisnja-tura-sarajevo-konjic-mostar",
+    description:
+      "Посмотрите Сараево, Коньиц, Мостар и Благай за 2 или 3 дня, своей компанией и без спешки. Маршрут из Белграда на Новый год и Рождество, расходы на человека и советы по границе, на Skoda Octavia от Viastro.",
+    keywords:
+      "туры из Белграда, тур в Сараево и Мостар из Белграда, Сараево и Мостар за 2 дня, Новый год 2027, куда поехать из Белграда на праздники, Белград Сараево на машине, Белград Мостар на машине, аренда Skoda Octavia Белград",
+    content: `
+      <h2>Сараево, Коньиц и Мостар на праздники, по вашему расписанию</h2>
+      <p>После новогодней ночи многие в Белграде отправляются в короткие организованные туры. Сараево и Мостар - одни из лучших направлений: достаточно близко для длинных выходных и достаточно непохоже, чтобы почувствовать настоящее путешествие. Но у группового тура есть фиксированное время выезда, готовый список остановок и место в микроавтобусе рядом с незнакомыми людьми.</p>
+      <p>Тот же маршрут можно проехать самостоятельно. Соберите друзей или семью, возьмите <strong><a href="/ru/vozila#vozilo-14">Skoda Octavia</a></strong> и останавливайтесь там, где хочется: еще на одну чашку кофе на Башчаршии, на смотровой площадке над Неретвой или на обед, который не ограничен 40 минутами. Ниже - готовый план с расстояниями, расходами и тем, что нужно оформить до границы.</p>
+
+      <h3>Маршрут коротко</h3>
+      <ul>
+        <li><strong>Белград - Сараево:</strong> около 300 км, 5-6 часов с остановкой и границей, в зависимости от перехода и очередей.</li>
+        <li><strong>Сараево - Коньиц - Мостар:</strong> около 130 км, чуть больше 2 часов за рулем по долине Неретвы.</li>
+        <li><strong>Мостар - Благай:</strong> около двадцати минут на машине.</li>
+        <li><strong>Обратно в Белград:</strong> самый длинный отрезок, закладывайте 7-8 часов.</li>
+      </ul>
+
+      <h3>День 1: Сараево</h3>
+      <p>Выезжайте около 7 утра - и к обеду вы в Сараево. Оставьте машину на парковке и дальше идите пешком: старый город лучше всего смотреть именно так. Башчаршия, фонтан Себиль, мечеть Гази Хусрев-бега и Латинский мост находятся в нескольких минутах друг от друга. Попробуйте чевапи в свежей лепешке сомун, а потом традиционный кофе в джезве.</p>
+      <p>Перед закатом поднимитесь к Желтой крепости. Оттуда виден весь город в долине, а зимой первые огни загораются уже около половины пятого.</p>
+
+      <h3>День 2: Коньиц, Неретва и Мостар</h3>
+      <p>Дорога от Сараево на юг - главная причина ехать на машине, а не на автобусе. Первая остановка - Коньиц с каменным мостом османской эпохи через Неретву. Дальше Ябланицкое озеро и каньон, где дорога идет вдоль реки почти до самого Мостара. Ябланица известна ягненком на вертеле, так что обедать удобно именно здесь.</p>
+      <p>В Мостаре пройдитесь по базару Куюнджилук и перейдите Старый мост, восстановленный в 2004 году и внесенный в список ЮНЕСКО. Лучшее фото моста получается снизу, с берега. В январе нет летних толп, и гулять по городу намного приятнее.</p>
+
+      <h3>Благай и дорога домой: 2 или 3 дня?</h3>
+      <p>Благай - небольшой крюк от Мостара: дервишская обитель стоит прямо под скалой, у истока реки Буны. Если у вас только два дня, выезжайте из Сараево рано, посмотрите Мостар до начала второй половины дня и рассчитывайте вернуться в Белград поздно вечером.</p>
+      <p><strong>Мы советуем три дня.</strong> Переночуйте в Мостаре, утром заезжайте в Благай и возвращайтесь без спешки, большей частью при свете дня. Еще лучше, если за рулем меняются два водителя, и оба вписаны в договор аренды.</p>
+
+      <h3>Почему именно Skoda Octavia</h3>
+      <p>Для такой поездки нужна машина, которая удобна на трассе, легко паркуется в городе и вмещает вещи всей компании. В нашем парке у Octavia для этого лучшее сочетание простора и цены.</p>
+      <ul>
+        <li><strong>Багажник 600 литров:</strong> чемоданы, зимние куртки и сувениры на четверых помещаются, и ничего не нужно держать на коленях.</li>
+        <li><strong>Автоматическая коробка:</strong> заметная разница в очереди на границе и на подъемах вокруг Сараево.</li>
+        <li><strong>Просторный задний ряд:</strong> пять мест, а четверо взрослых едут с настоящим комфортом.</li>
+        <li><strong>Неограниченный пробег:</strong> сворачивайте к смотровой площадке или в Почитель, не считая километры.</li>
+      </ul>
+
+      <h3>Сколько это стоит на человека</h3>
+      <p>По ценам на день публикации Octavia стоит 65 € в день при аренде на 1-2 дня и 60 € в день на 3-7 дней. Разрешение на пересечение границы - 48 € за аренду.</p>
+      <ul>
+        <li><strong>2 дня:</strong> 130 € + 48 € = 178 €, то есть 44,50 € с человека, если вас четверо.</li>
+        <li><strong>3 дня:</strong> 180 € + 48 € = 228 €, то есть 57 € с человека, если вас четверо.</li>
+      </ul>
+      <p>Добавьте топливо, платные дороги, жилье и еду. Кроме того, на карте резервируется депозит за автомобиль, который снимается после окончания аренды. Точную цену на ваши даты сразу видно в <a href="/ru/rezervacija">онлайн-бронировании</a>.</p>
+
+      <h3>Перед выездом: граница и зимние условия</h3>
+      <ol>
+        <li><strong>Разрешение на выезд из Сербии:</strong> для поездки в Сараево и Мостар нужно наше письменное согласие. Добавьте разрешение на пересечение границы в дополнениях при бронировании.</li>
+        <li><strong>Документы:</strong> проверьте срок действия паспорта и визовые правила на этом маршруте для вашего гражданства, а также условия повторного въезда в Сербию. Возьмите водительские права и документы на машину.</li>
+        <li><strong>Зимнее оснащение:</strong> при получении проверьте вместе с нами шины и цепи. Перед выездом посмотрите состояние дорог и прогноз, особенно на перевалах.</li>
+        <li><strong>Деньги:</strong> валюта - конвертируемая марка. Карты в основном принимают, но наличные пригодятся для парковки и небольших лавок.</li>
+        <li><strong>Получение машины:</strong> для раннего выезда заберите ее накануне. Офис работает с понедельника по субботу с 8 до 17, а время в праздничные дни согласуйте заранее.</li>
+      </ol>
+
+      <h3>Есть только день или выходные? Еще две идеи</h3>
+      <ul>
+        <li><strong>Мокра-Гора и Шарган:</strong> зимняя открытка без пересечения границы. Читайте <a href="/ru/vesti/mokra-gora-i-sarganska-osmica-putovanje-kroz-vreme-i-prirodu">наш гид по Мокра-Горе</a>.</li>
+        <li><strong>Снег и лыжи:</strong> Копаоник, Златибор и Стара-Планина - в <a href="/ru/vesti/novogodisnji-i-bozicni-odmor-na-planinama-srbije">гиде по праздникам в горах Сербии</a>.</li>
+      </ul>
+
+      <h3>Частые вопросы</h3>
+      <p><strong>Можно ли поехать в Сараево и Мостар на арендованной машине?</strong> Да, с разрешением на пересечение границы, которое мы оформляем до выезда.</p>
+      <p><strong>Хватит ли двух дней на Сараево и Мостар?</strong> На главные места - да, но второй день получается длинным. Если можете, берите три.</p>
+      <p><strong>Когда бронировать на Новый год и Рождество?</strong> Как только известны даты. Праздничные дни разбирают первыми.</p>
+
+      <p><strong>Компания собрана, маршрут готов.</strong> <a href="/ru/rezervacija">Забронируйте Skoda Octavia</a> на свои даты или посмотрите <a href="/ru/vozila">все автомобили Viastro</a>. По вопросам о границе и получении машины <a href="/ru/kontakt">напишите нам</a>.</p>
+    `,
+    imageUrl: "/novogodisnja-tura-sarajevo-mostar-skoda-octavia.webp",
+    date: "20 декабря 2026",
+    datetime: "2026-12-20",
+    tags: [
+      "Туры из Белграда",
+      "Новый год 2027",
+      "Сараево и Мостар",
+      "Skoda Octavia",
+      "Аренда авто Белград",
+    ],
+  },
   {
     id: 6,
     title:

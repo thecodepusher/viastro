@@ -53,8 +53,9 @@ export default function Cars(props: {
           return (
             <article
               key={car.id}
+              id={`vozilo-${car.id}`}
               className={cn(
-                "group relative flex flex-col overflow-hidden rounded-2xl border border-white/8 bg-linear-to-b from-s/90 to-pd shadow-lg shadow-black/25 transition-all duration-300 hover:-translate-y-1 hover:border-p/35 hover:shadow-xl hover:shadow-p/5",
+                "group relative flex scroll-mt-28 flex-col overflow-hidden rounded-2xl border border-white/8 bg-linear-to-b from-s/90 to-pd shadow-lg shadow-black/25 transition-all duration-300 hover:-translate-y-1 hover:border-p/35 hover:shadow-xl hover:shadow-p/5",
                 !available && "opacity-70",
                 isSelected && "border-p ring-2 ring-p/25",
               )}>

@@ -38,6 +38,7 @@ export default function BlogSection(props: {
                     alt=""
                     src={post.imageUrl}
                     className={`h-full w-full transition-transform duration-500 ${
+                      post.imageUrl === "/novogodisnja-tura-sarajevo-mostar-skoda-octavia.webp" ||
                       post.imageUrl === "/dugorocni-najam-skoda-superb.webp"
                         ? "object-cover object-center group-hover:scale-105"
                         : post.imageUrl === "/mount.webp" ||

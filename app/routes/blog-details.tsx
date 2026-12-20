@@ -78,6 +78,7 @@ export async function loader({ request, context, params }: Route.LoaderArgs) {
 export const links: Route.LinksFunction = () => [];
 
 const articleOgImageSizes: Record<string, { width: number; height: number }> = {
+  "/novogodisnja-tura-sarajevo-mostar-skoda-octavia.webp": { width: 1280, height: 853 },
   "/dugorocni-najam-viastro.webp": { width: 1200, height: 630 },
   "/dugorocni-najam-skoda-superb.webp": { width: 1280, height: 720 },
   "/sea-summer.webp": { width: 1200, height: 800 },
