@@ -2,7 +2,8 @@ import { useEffect, useState, useMemo } from "react";
 import { Link, Outlet, useMatches, useFetcher } from "react-router";
 import { reservationSteps } from "@/lib/reservation";
 import type { Route } from "./+types/reservation-page";
-import { cn, getLocale, getDatabaseUrl } from "@/lib/utils";
+import { cn, getLocale } from "@/lib/utils";
+import { managerRequest } from "@/lib/manager-api";
 import { prefs } from "@/lib/prefs-cookie";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { getBaseUrl } from "@/lib/seo";
@@ -31,7 +32,6 @@ export async function loader({ request, params }: Route.LoaderArgs) {
 
   if (cookie.carId) {
     try {
-      const databaseUrl = getDatabaseUrl();
       const reservationData = getReservationDataFromCookies(cookie);
       const hasSchedule = Boolean(
         reservationData.pickupDate &&
@@ -40,13 +40,7 @@ export async function loader({ request, params }: Route.LoaderArgs) {
           reservationData.dropoffTime,
       );
       const [res, quote] = await Promise.all([
-        fetch(databaseUrl, {
-          method: "POST",
-          body: JSON.stringify({
-            action: "get_all_models",
-          }),
-          headers: { API_KEY: "f13e62b2-39e3-4d89-a1d1-bf9b27e0c121" },
-        }),
+        managerRequest({ action: "get_all_models" }),
         hasSchedule
           ? fetchQuotedRentalTotals(
               reservationData.pickupDate,

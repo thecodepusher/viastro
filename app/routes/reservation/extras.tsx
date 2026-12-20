@@ -2,7 +2,8 @@ import { useState, useMemo, useEffect } from "react";
 import { redirect, useFetcher } from "react-router";
 import { differenceInMinutes, set } from "date-fns";
 import { prefs } from "@/lib/prefs-cookie";
-import { getLocale, getDatabaseUrl } from "@/lib/utils";
+import { getLocale } from "@/lib/utils";
+import { managerRequest } from "@/lib/manager-api";
 import { getAditionalEquipment, type LocaleTypes, locations } from "@/lib/data";
 import { transformApiCars, type ApiAllModelsResponse } from "@/lib/api-cars";
 import {
@@ -30,20 +31,13 @@ export async function loader({ request, params }: Route.LoaderArgs) {
 
   const lang = await getLocale(params.lang, request);
 
-  const databaseUrl = getDatabaseUrl();
   const pickupDate = cookie.pickUpDate;
   const pickupTime = cookie.pickUpTime;
   const dropoffDate = cookie.dropOffDate;
   const dropoffTime = cookie.dropOffTime;
 
   const [res, quote] = await Promise.all([
-    fetch(databaseUrl, {
-      method: "POST",
-      body: JSON.stringify({
-        action: "get_all_models",
-      }),
-      headers: { API_KEY: "f13e62b2-39e3-4d89-a1d1-bf9b27e0c121" },
-    }),
+    managerRequest({ action: "get_all_models" }),
     pickupDate && pickupTime && dropoffDate && dropoffTime
       ? fetchQuotedRentalTotals(
           pickupDate,

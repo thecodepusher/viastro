@@ -6,3 +6,10 @@
 # React Router
 /.react-router/
 /build/
+
+# Vercel (pravi se pri svakom buildu)
+/.vercel/
+
+# Claude Code, licna podesavanja
+.claude/settings.local.json
+CLAUDE.local.md

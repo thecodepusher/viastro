@@ -7,7 +7,7 @@ import {
 } from "./data";
 import { differenceInMinutes, format, set } from "date-fns";
 import type { DayPriceTier, TransformedCar } from "./api-cars";
-import { getDatabaseUrl } from "./utils";
+import { managerRequest } from "./manager-api";
 import {
   ALLOWED_CAR_IDS,
   transformApiCars,
@@ -15,7 +15,6 @@ import {
 } from "./api-cars";
 import type { BaseLocale } from "@/locales/base-locale";
 
-const MANAGER_API_KEY = "f13e62b2-39e3-4d89-a1d1-bf9b27e0c121";
 const PRICE_TIER_CACHE_MS = 30 * 60 * 1000;
 
 export type WorkingHoursCheck = {
@@ -251,14 +250,10 @@ async function quoteModels(
   days: number,
 ): Promise<Map<string, number> | null> {
   try {
-    const response = await fetch(getDatabaseUrl(), {
-      method: "POST",
-      body: JSON.stringify({
-        action: "get_available_models",
-        date_from: `${managerDate(start)} 10:00`,
-        date_to: `${managerDate(addDays(start, days))} 10:00`,
-      }),
-      headers: { API_KEY: MANAGER_API_KEY },
+    const response = await managerRequest({
+      action: "get_available_models",
+      date_from: `${managerDate(start)} 10:00`,
+      date_to: `${managerDate(addDays(start, days))} 10:00`,
     });
 
     if (!response.ok) return null;
@@ -436,14 +431,10 @@ export async function fetchQuotedRentalTotals(
   dropoffTime: string,
 ): Promise<QuotedRentals | null> {
   try {
-    const response = await fetch(getDatabaseUrl(), {
-      method: "POST",
-      body: JSON.stringify({
-        action: "get_available_models",
-        date_from: `${format(new Date(pickupDate), "dd/MM/yyyy")} ${pickupTime}`,
-        date_to: `${format(new Date(dropoffDate), "dd/MM/yyyy")} ${dropoffTime}`,
-      }),
-      headers: { API_KEY: MANAGER_API_KEY },
+    const response = await managerRequest({
+      action: "get_available_models",
+      date_from: `${format(new Date(pickupDate), "dd/MM/yyyy")} ${pickupTime}`,
+      date_to: `${format(new Date(dropoffDate), "dd/MM/yyyy")} ${dropoffTime}`,
     });
     if (!response.ok) return null;
     const data = await response.json();
@@ -477,15 +468,7 @@ export function quotedCarPrice(
 export async function fetchAllCarModels(
   lang: BaseLocale,
 ): Promise<TransformedCar[]> {
-  const databaseUrl = getDatabaseUrl();
-
-  const res = await fetch(databaseUrl, {
-    method: "POST",
-    body: JSON.stringify({
-      action: "get_all_models",
-    }),
-    headers: { API_KEY: MANAGER_API_KEY },
-  });
+  const res = await managerRequest({ action: "get_all_models" });
 
   const apiResponse: ApiAllModelsResponse = await res.json();
   return transformApiCars(

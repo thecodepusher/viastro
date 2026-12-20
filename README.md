@@ -1,68 +1,34 @@
-# Welcome to React Router!
+# Viastro
 
-A modern, production-ready template for building full-stack React applications using React Router.
+Sajt za [viastro.rs](https://viastro.rs): ponuda vozila, rezervacija i plaćanje preko WSPay-a, na srpskom, engleskom i ruskom.
 
-## Features
+React Router 7 (SSR), React 19, TypeScript, Tailwind CSS 4, hosting na Vercelu.
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 🔗 External API integration for car data
-- ✉️ Email-based reservation requests
-- 📖 [React Router docs](https://reactrouter.com/)
-
-## Getting Started
-
-### Installation
-
-Install the dependencies:
+## Pokretanje
 
 ```bash
+nvm use
 npm install
-```
-
-### Development
-
-Copy `.env.example` to `.env` and provide the API endpoint and email credentials used for reservation notifications.
-
-Start the development server with HMR:
-
-```bash
+cp .env.example .env
 npm run dev
 ```
 
-Your application will be available at `http://localhost:3000`.
+Popuni vrednosti u `.env` pre pokretanja. Sajt je na http://localhost:5432.
 
-## Building for Production
+## Komande
 
-Create a production build:
+| Komanda | Šta radi |
+| --- | --- |
+| `npm run dev` | razvojni server |
+| `npm run typecheck` | provera tipova |
+| `npm test` | testovi za cene, promo kodove i WSPay potpise |
+| `npm run build` | produkcijski build |
 
-```bash
-npm run build
-```
+## Deploy
 
-## Deployment
+Vercel sam objavljuje izmene sa GitHub-a: `main` je produkcija, a `develop` je https://viastro.vercel.app.
+Promenljive iz `.env.example` moraju da postoje i u podešavanjima Vercel projekta.
 
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
+## Rad sa Claude Code
 
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── server.js
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
+Pravila projekta su u [CLAUDE.md](CLAUDE.md), a zajednička podešavanja u `.claude/settings.json`.

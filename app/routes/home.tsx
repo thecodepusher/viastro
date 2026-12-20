@@ -4,7 +4,8 @@ import { prefs } from "@/lib/prefs-cookie";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { setHours } from "date-fns";
 import { locations } from "@/lib/data";
-import { getLocale, getDatabaseUrl } from "@/lib/utils";
+import { getLocale } from "@/lib/utils";
+import { managerRequest } from "@/lib/manager-api";
 import { type ApiAllModelsResponse } from "@/lib/api-cars";
 import { meetsMinimumRental, readApiDayPriceTiers } from "@/lib/helpers";
 import Cta from "@/components/Cta";
@@ -124,15 +125,7 @@ export async function loader({ request, context, params }: Route.LoaderArgs) {
   delete cookie.wspayFormData;
   delete cookie.wspayReservation;
 
-  const databaseUrl = getDatabaseUrl();
-
-  const res = await fetch(databaseUrl, {
-    method: "POST",
-    body: JSON.stringify({
-      action: "get_all_models",
-    }),
-    headers: { API_KEY: "f13e62b2-39e3-4d89-a1d1-bf9b27e0c121" },
-  });
+  const res = await managerRequest({ action: "get_all_models" });
 
   const apiResponse: ApiAllModelsResponse = await res.json();
   const priceTiers = readApiDayPriceTiers();

@@ -2,7 +2,8 @@ import { prefs } from "@/lib/prefs-cookie";
 
 import { useEffect } from "react";
 import { redirect, useFetcher } from "react-router";
-import { getLocale, getDatabaseUrl } from "@/lib/utils";
+import { getLocale } from "@/lib/utils";
+import { managerRequest } from "@/lib/manager-api";
 import Cars from "@/components/Cars";
 import { format } from "date-fns";
 import {
@@ -39,24 +40,12 @@ export async function loader({ request, params }: Route.LoaderArgs) {
     return redirect(publicPaths.reservation(params.lang ?? "sr"));
   }
 
-  const databaseUrl = getDatabaseUrl();
-
   const [allModelsRes, availableRes] = await Promise.all([
-    fetch(databaseUrl, {
-      method: "POST",
-      body: JSON.stringify({
-        action: "get_all_models",
-      }),
-      headers: { API_KEY: "f13e62b2-39e3-4d89-a1d1-bf9b27e0c121" },
-    }),
-    fetch(databaseUrl, {
-      method: "POST",
-      body: JSON.stringify({
-        action: "get_available_models",
-        date_from: `${format(pickupDate, "dd/MM/yyyy")} ${pickupTime}`,
-        date_to: `${format(dropoffDate, "dd/MM/yyyy")} ${dropoffTime}`,
-      }),
-      headers: { API_KEY: "f13e62b2-39e3-4d89-a1d1-bf9b27e0c121" },
+    managerRequest({ action: "get_all_models" }),
+    managerRequest({
+      action: "get_available_models",
+      date_from: `${format(pickupDate, "dd/MM/yyyy")} ${pickupTime}`,
+      date_to: `${format(dropoffDate, "dd/MM/yyyy")} ${dropoffTime}`,
     }),
   ]);
   const priceTiers = readApiDayPriceTiers();
